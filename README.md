@@ -33,5 +33,5 @@ Import [Ace-D-0001/Iubat-Cover-page-Generator](https://github.com/Ace-D-0001/Iub
 
 1. Submit other templates or doc links via [GitHub Issues](https://github.com/Ace-D-0001/Iubat-Cover-page-Generator/issues/new?title=Template+Submission).
 2. Give a star on [GitHub](https://github.com/Ace-D-0001/Iubat-Cover-page-Generator).
-3. Offer a Kacchi *(spoiler: I will politely reject it)*.
+3. Offer me a Cha *(I will accept it!)*.
 4. Build something similar and open-source it for students.
