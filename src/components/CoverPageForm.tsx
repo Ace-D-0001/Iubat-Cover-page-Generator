@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import {
-  Check,
   ChevronDown,
   ChevronUp,
   Plus,
@@ -147,34 +146,8 @@ export const CoverPageForm: React.FC<CoverPageFormProps> = ({
     reader.readAsDataURL(file)
   }
 
-  const studentReady = data.submittedBy.mode === 'single'
-    ? Boolean(data.submittedBy.single.name.trim() && data.submittedBy.single.name !== 'Student Name' && data.submittedBy.single.id.trim() && data.submittedBy.single.id !== '23303001')
-    : data.submittedBy.group.some((student) => student.name.trim() && student.id.trim())
-  const checklist = [
-    { label: 'Choose an assignment or lab report topic', done: Boolean(data.topic.trim() && data.topic !== 'Enter Your Assignment or Lab Report Topic Here') },
-    { label: 'Add your course details', done: Boolean(data.courseCode.trim() && data.courseName.trim() && (data.courseCode !== 'CSE 101' || data.courseName !== 'Introduction to Computer Science')) },
-    { label: 'Add your instructor details', done: Boolean(data.submittedTo.name.trim() && data.submittedTo.name !== 'Faculty Name') },
-    { label: 'Add student name and ID', done: studentReady },
-  ]
-  const completedCount = checklist.filter((item) => item.done).length
-
   return (
     <div className="form-editor space-y-5">
-      <section className="rounded-2xl border border-emerald-900/10 bg-white p-4 sm:p-5 shadow-[0_8px_24px_-20px_rgba(15,60,40,.5)]" aria-label="Cover page checklist">
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <p className="text-sm font-bold text-slate-900">Make it yours</p>
-            <p className="mt-0.5 text-xs text-slate-500">A quick check before you export</p>
-          </div>
-          <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-800">{completedCount} / {checklist.length}</span>
-        </div>
-        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-label="Personalization progress" aria-valuemin={0} aria-valuemax={checklist.length} aria-valuenow={completedCount}>
-          <div className="h-full rounded-full bg-emerald-600 transition-all" style={{ width: `${(completedCount / checklist.length) * 100}%` }} />
-        </div>
-        <ul className="mt-3 grid grid-cols-1 min-[430px]:grid-cols-2 gap-x-3 gap-y-2">
-          {checklist.map((item) => <li key={item.label} className={`flex items-center gap-2 text-xs ${item.done ? 'text-emerald-800' : 'text-slate-500'}`}><span className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${item.done ? 'bg-emerald-100' : 'border border-slate-300'}`}>{item.done && <Check className="h-3 w-3" />}</span>{item.label}</li>)}
-        </ul>
-      </section>
       {/* Section 1: Document Type & Number */}
       <section className="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-[0_2px_12px_-8px_rgba(15,23,42,.25)] space-y-4">
         <div className="flex items-center justify-between">

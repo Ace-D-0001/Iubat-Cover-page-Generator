@@ -113,6 +113,14 @@
     display: block !important;
   }
 
+  .a4-scale-wrapper {
+    transform: none !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+
   .a4-sheet {
     transform: none !important;
     width: 210mm !important;

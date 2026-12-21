@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { toPng } from 'html-to-image'
+import { jsPDF } from 'jspdf'
 import {
   AlertTriangle,
   ArrowLeft,
@@ -183,25 +184,49 @@ export function App() {
   }
 
   const handleShare = async () => {
-    const shareData = {
-      title: 'IUBAT Cover Page Generator',
-      text: `${data.courseCode ? data.courseCode + ' - ' : ''}${data.topic || 'IUBAT Cover Page'}`,
-      url: window.location.href,
-    }
-    if (navigator.share) {
-      try {
-        await navigator.share(shareData)
-        return
-      } catch {
-        // User cancelled or share failed; fall back to clipboard
-      }
-    }
+    if (!sheetRef.current) return
     try {
-      await navigator.clipboard.writeText(window.location.href)
+      const dataUrl = await toPng(sheetRef.current, {
+        cacheBust: true,
+        pixelRatio: 2,
+        width: A4_WIDTH,
+        height: A4_HEIGHT,
+        backgroundColor: '#ffffff',
+        style: { transform: 'none' },
+      })
+
+      const pdf = new jsPDF({
+        orientation: 'portrait',
+        unit: 'mm',
+        format: 'a4',
+      })
+      pdf.addImage(dataUrl, 'PNG', 0, 0, 210, 297)
+
+      const safeCourse = (data.courseCode || 'IUBAT')
+        .trim()
+        .replace(/[^a-zA-Z0-9_-]+/g, '_')
+      const safeType = data.docType === 'assignment' ? 'Assignment' : 'LabReport'
+      const fileName = `${safeCourse}_${safeType}_CoverPage.pdf`
+      const pdfBlob = pdf.output('blob')
+      const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' })
+
+      if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+        await navigator.share({
+          title: 'IUBAT Cover Page',
+          files: [pdfFile],
+        })
+        setSharedCopied(true)
+        setTimeout(() => setSharedCopied(false), 2000)
+        return
+      }
+
+      // Fallback: download the PDF directly if browser doesn't support file sharing
+      pdf.save(fileName)
       setSharedCopied(true)
       setTimeout(() => setSharedCopied(false), 2000)
-    } catch {
-      alert('Copy this link to share: ' + window.location.href)
+    } catch (err) {
+      console.error('Share PDF failed:', err)
+      alert('Could not share PDF. Please use "Save as PDF" instead.')
     }
   }
 
@@ -385,7 +410,7 @@ export function App() {
                     width: `${A4_WIDTH * previewScale}px`,
                     height: `${A4_HEIGHT * previewScale}px`,
                   }}
-                  className="relative shrink-0"
+                  className="a4-scale-wrapper relative shrink-0"
                 >
                   <div
                     style={{
@@ -394,7 +419,7 @@ export function App() {
                       width: `${A4_WIDTH}px`,
                       height: `${A4_HEIGHT}px`,
                     }}
-                    className="shadow-xl ring-1 ring-slate-900/10"
+                    className="a4-scale-wrapper shadow-xl ring-1 ring-slate-900/10"
                   >
                     <CoverPagePreview
                       data={data}
