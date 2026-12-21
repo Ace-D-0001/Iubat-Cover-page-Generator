@@ -322,9 +322,9 @@ export function App() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Left: Form Editor (hidden in Full View mode) */}
+            {/* Left: Form Editor (hidden in Full View mode; below preview on mobile) */}
             {!fullView && (
-              <div className="no-print lg:col-span-5 xl:col-span-5">
+              <div className="no-print order-2 lg:order-1 lg:col-span-5 xl:col-span-5">
                 <CoverPageForm
                   data={data}
                   onChange={setData}
@@ -333,12 +333,12 @@ export function App() {
               </div>
             )}
 
-            {/* Right: Live A4 Preview */}
+            {/* Right: Live A4 Preview (first on mobile) */}
             <div
               className={
                 fullView
-                  ? 'lg:col-span-12 flex flex-col items-center'
-                  : 'lg:col-span-7 xl:col-span-7 lg:sticky lg:top-20'
+                  ? 'order-1 lg:col-span-12 flex flex-col items-center'
+                  : 'order-1 lg:order-2 lg:col-span-7 xl:col-span-7 lg:sticky lg:top-20'
               }
             >
               <div className="no-print w-full flex items-center justify-between mb-2.5 px-1">

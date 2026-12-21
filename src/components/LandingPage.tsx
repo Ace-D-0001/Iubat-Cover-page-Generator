@@ -55,21 +55,30 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20 lg:py-24 grid lg:grid-cols-[1.05fr_.95fr] gap-10 lg:gap-14 items-center">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/85 border border-emerald-900/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-900 shadow-sm mb-6">
+            <div className="animate-fade-up inline-flex items-center gap-2 rounded-full bg-white/85 border border-emerald-900/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-900 shadow-sm mb-6">
               <span className="w-2 h-2 rounded-full bg-emerald-500 ring-4 ring-emerald-100" />
               Made for IUBAT students
               <span className="text-emerald-900/30">·</span> Free to use
             </div>
 
-            <h1 className="text-[2.55rem] sm:text-5xl lg:text-[3.55rem] font-bold tracking-[-0.045em] text-slate-950 leading-[1.08]">
+            <h1
+              className="animate-fade-up text-[2.55rem] sm:text-5xl lg:text-[3.55rem] font-bold tracking-[-0.045em] text-slate-950 leading-[1.08]"
+              style={{ animationDelay: '80ms' }}
+            >
               IUBAT cover pages, <span className="text-emerald-800">ready to submit.</span>
             </h1>
 
-            <p className="mt-5 text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
+            <p
+              className="animate-fade-up mt-5 text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed"
+              style={{ animationDelay: '160ms' }}
+            >
               Create an IUBAT assignment cover page or lab report cover page in minutes. Add your course and student details, preview the A4 layout, then export a print-ready PDF or PNG.
             </p>
 
-            <div className="mt-8 flex flex-col min-[420px]:flex-row items-stretch min-[420px]:items-center gap-3">
+            <div
+              className="animate-fade-up mt-8 flex flex-col min-[420px]:flex-row items-stretch min-[420px]:items-center gap-3"
+              style={{ animationDelay: '240ms' }}
+            >
               <button type="button" onClick={onSelectClassic} className="inline-flex justify-center items-center gap-2 px-6 py-3.5 min-h-12 rounded-xl text-sm font-semibold text-white bg-emerald-800 hover:bg-emerald-900 shadow-lg shadow-emerald-950/15 transition-all hover:-translate-y-0.5 cursor-pointer">
                 Create a cover page <ArrowRight className="w-4 h-4" />
               </button>

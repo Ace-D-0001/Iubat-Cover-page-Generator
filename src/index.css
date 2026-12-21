@@ -64,6 +64,21 @@
   font-family: 'Times New Roman', Times, Georgia, serif;
 }
 
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 /* Exact A4 print styles: hides all UI chrome and prints only the A4 sheet */
 @page {
   size: A4 portrait;
