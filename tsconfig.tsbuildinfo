@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/coverpageform.tsx","./src/components/coverpagepreview.tsx","./src/components/footer.tsx","./src/components/header.tsx","./src/components/iubatlogo.tsx","./src/components/landingpage.tsx","./src/components/supportpage.tsx","./src/config/site.ts","./src/types/coverpage.ts"],"version":"5.9.3"}
