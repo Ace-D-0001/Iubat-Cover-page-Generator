@@ -4,7 +4,7 @@ export const SITE_CONFIG = {
   appName: 'IUBAT Cover Page',
   githubUrl: 'https://github.com/Ace-D-0001/Iubat-Cover-page-Generator',
   submitTemplateUrl:
-    'https://github.com/Ace-D-0001/Iubat-Cover-page-Generator/issues/new?title=Template+Submission',
+    'https://docs.google.com/forms/d/e/1FAIpQLSfY8S5wBYMw34Dw5irALcR0KWg6dI6RjKGcKOcsFce_duFiXw/viewform?usp=publish-editor',
   suggestFeatureUrl:
-    'https://github.com/Ace-D-0001/Iubat-Cover-page-Generator/issues/new?title=Feature+Suggestion',
+    'https://docs.google.com/forms/d/e/1FAIpQLSfY8S5wBYMw34Dw5irALcR0KWg6dI6RjKGcKOcsFce_duFiXw/viewform?usp=publish-editor',
 } as const
