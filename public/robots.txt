@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: /sitemap.xml
+Sitemap: https://iubat-cover-page-generator.vercel.app/sitemap.xml
