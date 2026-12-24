@@ -23,7 +23,8 @@
     <meta name="theme-color" content="#059669" />
 
     <!-- Favicon & App Icon -->
-    <link rel="icon" type="image/jpeg" href="/site-logo.jpg" />
+    <link rel="icon" type="image/jpeg" sizes="512x512" href="/site-logo.jpg" />
+    <link rel="shortcut icon" href="/site-logo.jpg" />
     <link rel="apple-touch-icon" href="/site-logo.jpg" />
 
     <!-- Open Graph / Facebook -->
@@ -55,8 +56,18 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "IUBAT Cover Page Generator",
+        "alternateName": "IUBAT Cover Page",
+        "url": "https://iubat-cover-page-generator.vercel.app/"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "IUBAT Cover Page Generator",
+        "url": "https://iubat-cover-page-generator.vercel.app/",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Any",
         "offers": {
