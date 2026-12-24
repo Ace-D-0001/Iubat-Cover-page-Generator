@@ -79,6 +79,19 @@
   animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+@keyframes gentleJump {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-gentle-jump {
+  animation: gentleJump 2s ease-in-out infinite;
+}
+
 /* Exact A4 print styles: hides all UI chrome and prints only the A4 sheet */
 @page {
   size: A4 portrait;

@@ -76,14 +76,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </p>
 
             <div
-              className="animate-fade-up mt-8 flex flex-col min-[420px]:flex-row items-stretch min-[420px]:items-center gap-3"
+              className="animate-fade-up mt-8 flex items-center"
               style={{ animationDelay: '240ms' }}
             >
-              <button type="button" onClick={onSelectClassic} className="inline-flex justify-center items-center gap-2 px-6 py-3.5 min-h-12 rounded-xl text-sm font-semibold text-white bg-emerald-800 hover:bg-emerald-900 shadow-lg shadow-emerald-950/15 transition-all hover:-translate-y-0.5 cursor-pointer">
-                Create a cover page <ArrowRight className="w-4 h-4" />
-              </button>
-              <button type="button" onClick={() => onNavigate('support')} className="inline-flex justify-center items-center gap-2 px-5 py-3.5 min-h-12 rounded-xl text-sm font-semibold text-slate-700 bg-white/90 hover:bg-white border border-slate-200 shadow-sm transition-colors cursor-pointer">
-                Explore the project
+              <button
+                type="button"
+                onClick={onSelectClassic}
+                className="animate-gentle-jump inline-flex justify-center items-center gap-2.5 px-8 py-4 min-h-14 rounded-2xl text-base font-bold text-white bg-emerald-800 hover:bg-emerald-900 shadow-xl shadow-emerald-950/20 transition-colors cursor-pointer"
+              >
+                Create a cover page <ArrowRight className="w-5 h-5" />
               </button>
             </div>
 
