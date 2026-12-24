@@ -170,7 +170,7 @@ export const CoverPageForm: React.FC<CoverPageFormProps> = ({
           <label className="block text-xs font-medium text-slate-600 mb-1.5">
             Cover Page Type
           </label>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-3 gap-2">
             <button
               type="button"
               onClick={() => updateField('docType', 'assignment')}
@@ -193,6 +193,17 @@ export const CoverPageForm: React.FC<CoverPageFormProps> = ({
             >
               Lab Report
             </button>
+            <button
+              type="button"
+              onClick={() => updateField('docType', 'report')}
+              className={`py-2 px-3 rounded-lg text-sm font-medium border transition-all cursor-pointer ${
+                data.docType === 'report'
+                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
+                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+              }`}
+            >
+              Report
+            </button>
           </div>
         </div>
 
@@ -206,7 +217,12 @@ export const CoverPageForm: React.FC<CoverPageFormProps> = ({
               className="w-4 h-4 rounded accent-emerald-600"
             />
             <span>
-              Include {data.docType === 'assignment' ? 'Assignment' : 'Lab'}{' '}
+              Include{' '}
+              {data.docType === 'assignment'
+                ? 'Assignment'
+                : data.docType === 'lab'
+                  ? 'Lab'
+                  : 'Report'}{' '}
               Number
             </span>
           </label>

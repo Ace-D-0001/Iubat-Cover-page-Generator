@@ -261,7 +261,12 @@ export function App() {
       const safeCourse = (data.courseCode || 'IUBAT')
         .trim()
         .replace(/[^a-zA-Z0-9_-]+/g, '_')
-      const safeType = data.docType === 'assignment' ? 'Assignment' : 'LabReport'
+      const safeType =
+        data.docType === 'assignment'
+          ? 'Assignment'
+          : data.docType === 'lab'
+            ? 'LabReport'
+            : 'Report'
       const fileName = `${safeCourse}_${safeType}_CoverPage.pdf`
       const pdfBlob = pdf.output('blob')
       const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' })
@@ -303,7 +308,12 @@ export function App() {
       const safeCourse = (data.courseCode || 'IUBAT')
         .trim()
         .replace(/[^a-zA-Z0-9_-]+/g, '_')
-      const safeType = data.docType === 'assignment' ? 'Assignment' : 'LabReport'
+      const safeType =
+        data.docType === 'assignment'
+          ? 'Assignment'
+          : data.docType === 'lab'
+            ? 'LabReport'
+            : 'Report'
       const link = document.createElement('a')
       link.download = `${safeCourse}_${safeType}_CoverPage.png`
       link.href = dataUrl

@@ -1,4 +1,4 @@
-export type DocType = 'assignment' | 'lab'
+export type DocType = 'assignment' | 'lab' | 'report'
 export type SubmissionMode = 'single' | 'group'
 
 export interface StudentEntry {

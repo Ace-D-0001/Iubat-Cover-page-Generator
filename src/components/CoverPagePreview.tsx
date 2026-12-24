@@ -28,7 +28,12 @@ export const CoverPagePreview: React.FC<CoverPagePreviewProps> = ({
     return () => observer.disconnect()
   }, [data, onOverflowChange])
 
-  const baseDocLabel = data.docType === 'assignment' ? 'Assignment' : 'Lab Report'
+  const baseDocLabel =
+    data.docType === 'assignment'
+      ? 'Assignment'
+      : data.docType === 'lab'
+        ? 'Lab Report'
+        : 'Report'
   const headingText =
     data.showNumber && data.docNumber.trim()
       ? `${baseDocLabel} - ${data.docNumber.trim()}`
