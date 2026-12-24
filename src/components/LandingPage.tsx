@@ -310,6 +310,80 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
         </div>
       </section>
+
+      {/* SEO Quick Links & FAQ Section */}
+      <section className="border-t border-slate-200/70 bg-white/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-14 space-y-10">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-2xl border border-emerald-200/70 bg-emerald-50/60 p-6">
+            <div>
+              <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+                Quick-Launch IUBAT Cover Page Makers
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                Supports BCSE, BEEE, BCE, BSME, BBA, BAEcon, BSAg, BTHM, BSN,
+                and BA in English at International University of Business
+                Agriculture and Technology.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2.5 shrink-0">
+              <a
+                href="/assignment-cover-page"
+                onClick={(e) => {
+                  e.preventDefault()
+                  onNavigate('assignment')
+                }}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 transition-colors"
+              >
+                Assignment Cover Page
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="/lab-report-cover-page"
+                onClick={(e) => {
+                  e.preventDefault()
+                  onNavigate('lab')
+                }}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-900 bg-white border border-emerald-200 hover:bg-emerald-100/60 transition-colors"
+              >
+                Lab Report Cover Page
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 className="font-bold text-slate-900 text-sm">
+                How do I make an IUBAT assignment or lab report cover page?
+              </h3>
+              <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+                Open the Classic IUBAT editor, select Assignment or Lab Report,
+                fill in your topic, course code, instructor details, and
+                student/group info, then click Save as PDF.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 className="font-bold text-slate-900 text-sm">
+                Can I make a group assignment cover page?
+              </h3>
+              <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+                Yes. Switch Submitted By to Group (Table) mode to add or remove
+                student rows with Name, ID, and optional Class SL / Roll Number.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 className="font-bold text-slate-900 text-sm">
+                Is it free and formatted for A4 printing?
+              </h3>
+              <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+                Yes, 100% free with no sign-up. Every cover page is locked to
+                exact 210mm × 297mm A4 dimensions for clean printing and PDF
+                submission.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }

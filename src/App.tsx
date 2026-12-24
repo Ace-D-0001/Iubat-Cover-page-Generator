@@ -18,7 +18,7 @@ import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { LandingPage } from './components/LandingPage'
 import { SupportPage } from './components/SupportPage'
-import { PageRoute } from './config/site'
+import { PageRoute, ROUTE_PATHS, SITE_URL } from './config/site'
 import {
   CoverPageData,
   DEFAULT_COVER_DATA,
@@ -29,8 +29,16 @@ const STORAGE_KEY = 'iubat-cover-page-v1'
 const A4_WIDTH = 794
 const A4_HEIGHT = 1123
 
-function getRouteFromHash(): PageRoute {
+function getRouteFromLocation(): PageRoute {
+  const path = window.location.pathname.replace(/\/+$/, '').toLowerCase()
+  if (path === '/assignment-cover-page') return 'assignment'
+  if (path === '/lab-report-cover-page') return 'lab'
+  if (path === '/editor') return 'editor'
+  if (path === '/support') return 'support'
+
   const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase()
+  if (hash === 'assignment-cover-page') return 'assignment'
+  if (hash === 'lab-report-cover-page') return 'lab'
   if (hash === 'editor') return 'editor'
   if (hash === 'support') return 'support'
   return 'home'
@@ -71,8 +79,14 @@ function loadSavedData(): CoverPageData {
 }
 
 export function App() {
-  const [currentPage, setCurrentPage] = useState<PageRoute>(getRouteFromHash)
-  const [data, setData] = useState<CoverPageData>(loadSavedData)
+  const [currentPage, setCurrentPage] = useState<PageRoute>(getRouteFromLocation)
+  const [data, setData] = useState<CoverPageData>(() => {
+    const saved = loadSavedData()
+    const initialRoute = getRouteFromLocation()
+    if (initialRoute === 'assignment') return { ...saved, docType: 'assignment' }
+    if (initialRoute === 'lab') return { ...saved, docType: 'lab' }
+    return saved
+  })
   const [exportingPng, setExportingPng] = useState(false)
   const [fullView, setFullView] = useState(false)
   const [sharedCopied, setSharedCopied] = useState(false)
@@ -83,39 +97,64 @@ export function App() {
   const sheetRef = useRef<HTMLDivElement | null>(null)
 
   const navigate = (page: PageRoute) => {
-    const nextHash = page === 'home' ? '#/' : `#/${page}`
-    if (window.location.hash !== nextHash) {
-      window.location.hash = nextHash
+    const nextPath = ROUTE_PATHS[page]
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath)
+    }
+    if (page === 'assignment') {
+      setData((prev) => ({ ...prev, docType: 'assignment' }))
+    } else if (page === 'lab') {
+      setData((prev) => ({ ...prev, docType: 'lab' }))
     }
     setCurrentPage(page)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  // Sync browser Back/Forward hash changes
+  // Sync browser Back/Forward navigation
   useEffect(() => {
-    const onHashChange = () => {
-      setCurrentPage(getRouteFromHash())
+    const onPopState = () => {
+      const next = getRouteFromLocation()
+      if (next === 'assignment') {
+        setData((prev) => ({ ...prev, docType: 'assignment' }))
+      } else if (next === 'lab') {
+        setData((prev) => ({ ...prev, docType: 'lab' }))
+      }
+      setCurrentPage(next)
       window.scrollTo({ top: 0 })
     }
-    window.addEventListener('hashchange', onHashChange)
-    return () => window.removeEventListener('hashchange', onHashChange)
+    window.addEventListener('popstate', onPopState)
+    window.addEventListener('hashchange', onPopState)
+    return () => {
+      window.removeEventListener('popstate', onPopState)
+      window.removeEventListener('hashchange', onPopState)
+    }
   }, [])
 
-  // Dynamic per-page SEO title & meta description
+  // Dynamic per-page SEO title, meta description & canonical URL
   useEffect(() => {
     const metaByPage: Record<PageRoute, { title: string; description: string }> = {
       home: {
-        title: 'IUBAT Cover Page Generator — Free A4 Assignment & Lab Report Maker',
+        title: 'IUBAT Cover Page Generator — Free Assignment & Lab Report Maker',
         description:
-          'Create print-ready A4 assignment and lab report cover pages for IUBAT in seconds. 100% browser-based, no login, no data stored.',
+          'Free IUBAT cover page generator for International University of Business Agriculture and Technology students. Create print-ready A4 assignment and lab report cover pages.',
       },
       editor: {
-        title: 'Cover Page Editor — IUBAT Cover Page Generator',
+        title: 'IUBAT Cover Page Editor — Assignment & Lab Report A4 Maker',
         description:
           'Customize your IUBAT Assignment or Lab Report cover page with live A4 preview, single or group table mode, and instant PDF/PNG export.',
       },
+      assignment: {
+        title: 'IUBAT Assignment Cover Page Generator — Free A4 PDF Maker',
+        description:
+          'Create an official-style IUBAT assignment cover page in seconds. Supports single and group student tables, course code, instructor details, and instant A4 PDF export.',
+      },
+      lab: {
+        title: 'IUBAT Lab Report Cover Page Generator — Free A4 PDF Maker',
+        description:
+          'Generate a clean IUBAT lab report cover page with optional lab number, course details, group table, and instant A4 PDF/PNG download.',
+      },
       support: {
-        title: 'Support & How to Repay — IUBAT Cover Page Generator',
+        title: 'Support & Submit Templates — IUBAT Cover Page Generator',
         description:
           'Submit IUBAT cover page templates, suggest new styles, or support this free open-source student project.',
       },
@@ -125,6 +164,10 @@ export function App() {
     const descMeta = document.querySelector('meta[name="description"]')
     if (descMeta) {
       descMeta.setAttribute('content', description)
+    }
+    const canonical = document.querySelector('link[rel="canonical"]')
+    if (canonical) {
+      canonical.setAttribute('href', `${SITE_URL}${ROUTE_PATHS[currentPage]}`)
     }
   }, [currentPage])
 
@@ -137,6 +180,14 @@ export function App() {
       editor: {
         title: 'Create an IUBAT Assignment or Lab Report Cover Page',
         description: 'Customize your IUBAT assignment or lab report cover page with course, instructor, and student details. Preview the A4 page and print or download it as PNG.',
+      },
+      assignment: {
+        title: 'IUBAT Assignment Cover Page Generator — Free A4 PDF Maker',
+        description: 'Create an official-style IUBAT assignment cover page in seconds. Supports single and group student tables, course code, instructor details, and instant A4 PDF export.',
+      },
+      lab: {
+        title: 'IUBAT Lab Report Cover Page Generator — Free A4 PDF Maker',
+        description: 'Generate a clean IUBAT lab report cover page with optional lab number, course details, group table, and instant A4 PDF/PNG download.',
       },
       support: {
         title: 'IUBAT Cover Page Generator Help & Support',
@@ -161,9 +212,14 @@ export function App() {
     }
   }, [data])
 
+  const isEditorPage =
+    currentPage === 'editor' ||
+    currentPage === 'assignment' ||
+    currentPage === 'lab'
+
   // Auto-scale the A4 sheet to fit the preview pane cleanly when on Editor
   useEffect(() => {
-    if (currentPage !== 'editor') return
+    if (!isEditorPage) return
     const el = previewWrapperRef.current
     if (!el) return
 
@@ -177,7 +233,7 @@ export function App() {
     const observer = new ResizeObserver(updateScale)
     observer.observe(el)
     return () => observer.disconnect()
-  }, [currentPage, fullView])
+  }, [isEditorPage, fullView])
 
   const handlePrintPdf = () => {
     window.print()
@@ -318,7 +374,7 @@ export function App() {
       <Header
         currentPage={currentPage}
         onNavigate={navigate}
-        editorActions={currentPage === 'editor' ? editorActions : undefined}
+        editorActions={isEditorPage ? editorActions : undefined}
       />
 
       {currentPage === 'home' && (
@@ -330,7 +386,7 @@ export function App() {
 
       {currentPage === 'support' && <SupportPage onNavigate={navigate} />}
 
-      {currentPage === 'editor' && (
+      {isEditorPage && (
         <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
           <div className="no-print mb-4 flex items-center justify-between gap-2">
             <button
