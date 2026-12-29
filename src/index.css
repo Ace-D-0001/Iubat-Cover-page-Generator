@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@theme {
+  --font-display: 'Familjen Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
+  --color-forest: #0d3b29;
+  --color-leaf: #0b7a45;
+  --color-marker: #ffd83d;
+  --color-mist: #edf3ef;
+}
+
 @layer base {
   html {
     min-width: 320px;
@@ -7,10 +15,10 @@
   }
 
   body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter Variable', system-ui, -apple-system, sans-serif;
     min-width: 320px;
     overflow-x: hidden;
-    background: #f5f7f5;
+    background: var(--color-mist);
   }
 
   button,
@@ -22,16 +30,9 @@
   }
 
   :focus-visible {
-    outline: 2px solid #059669;
+    outline: 2px solid var(--color-leaf);
     outline-offset: 2px;
   }
-}
-
-.hero-grid {
-  background-image: linear-gradient(rgba(16, 70, 48, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(16, 70, 48, 0.045) 1px, transparent 1px);
-  background-size: 42px 42px;
-  mask-image: linear-gradient(to bottom, black, transparent 82%);
 }
 
 .form-editor input:not([type='checkbox']):not([type='range']):not([type='file']),
@@ -61,35 +62,206 @@
 }
 
 .cover-serif {
-  font-family: 'Times New Roman', Times, Georgia, serif;
+  /* Tinos has the same metrics as Times New Roman and is bundled, so covers
+     look the same on phones that do not have Times installed. */
+  font-family: 'Tinos', 'Times New Roman', Times, serif;
 }
 
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
+/* Motion. Everything here is switched off by the reduced-motion rule above. */
+:root {
+  --settle: cubic-bezier(0.2, 0.9, 0.25, 1);
+  interpolate-size: allow-keywords;
+}
+
+.press {
+  transition: transform 140ms var(--settle), background-color 140ms, border-color 140ms, color 140ms;
+}
+.press:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* Home page: the cover feeds out of the slot in steps, like a printer */
+@keyframes paper-feed {
+  0% { transform: translateY(-101%); }
+  14%, 20% { transform: translateY(-80%); }
+  36%, 42% { transform: translateY(-55%); }
+  58%, 63% { transform: translateY(-28%); }
+  100% { transform: none; }
+}
+.paper-feed {
+  animation: paper-feed 1.6s cubic-bezier(0.3, 0.1, 0.3, 1) both;
+}
+/* The finished page slides away as the next one comes */
+@keyframes paper-out {
+  to { transform: translateY(108%) rotate(3deg); }
+}
+.paper-out { animation: paper-out 0.45s cubic-bezier(0.5, 0, 0.9, 0.5) both; }
+@keyframes caret {
+  50% { opacity: 0; }
+}
+.caret { animation: caret 0.8s steps(1) infinite; }
+/* The top sheet drops from the tray into the printer */
+@keyframes paper-load {
+  0% { transform: none; }
+  35% { transform: translateY(30px); opacity: 1; }
+  36% { transform: translateY(10px); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+.paper-load { animation: paper-load 1.6s ease-in both; }
+@keyframes printer-hum {
+  50% { transform: translateY(1px); }
+}
+.printer-hum { animation: printer-hum 0.13s linear infinite; }
+@keyframes led-blink {
+  50% { opacity: 0.25; }
+}
+.led-blink { animation: led-blink 0.4s ease-in-out infinite; }
+
+/* Design gallery: a small stack of paper that fans out */
+.sheet-stack {
+  position: relative;
+  display: block;
+}
+.sheet-stack::before,
+.sheet-stack::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff;
+}
+.sheet-stack::before,
+.sheet-stack::after,
+.sheet-top {
+  box-shadow: 0 1px 3px rgba(13, 59, 41, 0.25);
+  transition: transform 380ms var(--settle), box-shadow 380ms var(--settle);
+}
+.sheet-top {
+  position: relative;
+  z-index: 1;
+}
+@media (hover: hover) {
+  .group:hover .sheet-stack::before { transform: rotate(-4deg) translate(-7px, 3px); }
+  .group:hover .sheet-stack::after { transform: rotate(3deg) translate(7px, 2px); }
+  .group:hover .sheet-top {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 30px rgba(13, 59, 41, 0.24);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+}
+.group:focus-visible .sheet-top { transform: translateY(-8px); }
+@supports (animation-timeline: view()) {
+  @keyframes deal-in {
+    from { transform: translateY(70px) rotate(5deg); }
+  }
+  .deal-in {
+    animation: deal-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
   }
 }
 
-.animate-fade-up {
-  animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+/* Opening and closing answers */
+details::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height 280ms var(--settle), content-visibility 280ms allow-discrete;
+}
+details[open]::details-content {
+  height: auto;
 }
 
-@keyframes gentleJump {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
+@keyframes row-in {
+  from { opacity: 0; transform: translateY(-10px); }
+}
+.row-in { animation: row-in 260ms var(--settle); }
+
+@keyframes tick-in {
+  from { transform: scale(0) rotate(-40deg); }
+}
+.tick-in { animation: tick-in 360ms cubic-bezier(0.3, 1.7, 0.5, 1); }
+
+/* The chosen cover travels from the home page into the editor */
+@media (min-width: 1024px) {
+  .vt-cover { view-transition-name: cover; }
+}
+::view-transition-group(cover) {
+  animation-duration: 520ms;
+  animation-timing-function: var(--settle);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Cover Studio */
+.studio-page,
+.studio-stage { -webkit-user-select: none; user-select: none; }
+.studio-stage {
+  background-image: radial-gradient(rgba(13, 59, 41, 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.studio-handle { touch-action: none; }
+.studio-handle::after {
+  /* A larger area to grab, for fingers */
+  content: '';
+  position: absolute;
+  inset: -90%;
+  border-radius: 50%;
+}
+@keyframes studio-pop {
+  from { opacity: 0; transform: scale(0.82); }
+}
+.studio-pop { animation: studio-pop 320ms cubic-bezier(0.3, 1.5, 0.5, 1); }
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+.panel-in { animation: panel-in 200ms var(--settle); }
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+}
+.menu-in { animation: menu-in 180ms var(--settle); transform-origin: top right; }
+@keyframes sheet-in {
+  from { height: 0; }
+}
+.sheet-in { animation: sheet-in 260ms var(--settle); }
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 16px); }
+}
+.toast-in {
+  transform: translateX(-50%);
+  animation: toast-in 280ms var(--settle);
+}
+.studio-print {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+}
+
+/* On phones the preview stays rendered off-screen while the form is showing,
+   so exporting and overflow checks keep working. */
+@media screen and (max-width: 1023px) {
+  .mobile-parked {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    width: 100vw;
   }
 }
 
-.animate-gentle-jump {
-  animation: gentleJump 2s ease-in-out infinite;
+/* Fingers instead of a mouse: bigger sliders and dots, and 16px text boxes,
+   because iPhones zoom the whole page when a smaller one is tapped. */
+@media (pointer: coarse) {
+  input:not([type='checkbox']):not([type='range']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  input[type='range'] { height: 36px; }
+  .swatch { width: 36px; height: 36px; }
 }
 
 /* Exact A4 print styles: hides all UI chrome and prints only the A4 sheet */
@@ -140,5 +312,23 @@
     height: 297mm !important;
     box-shadow: none !important;
     margin: 0 !important;
+  }
+
+  /* Studio designs can have several pages */
+  html:has(.studio-print),
+  body:has(.studio-print) {
+    height: auto;
+    overflow: visible;
+  }
+  .studio-print {
+    position: static;
+  }
+  .studio-print .studio-page {
+    width: 210mm !important;
+    height: 296.9mm !important;
+    break-after: page;
+  }
+  .studio-print .studio-page:last-child {
+    break-after: auto;
   }
 }

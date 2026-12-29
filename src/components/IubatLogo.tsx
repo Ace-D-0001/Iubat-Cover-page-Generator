@@ -17,6 +17,8 @@ export const IubatLogo: React.FC<IubatLogoProps> = ({
     <img
       src={customSrc || '/iubat-logo.png'}
       alt="IUBAT Logo"
+      width={336}
+      height={295}
       className={className}
       style={{ opacity, objectFit: 'contain', ...style }}
     />
